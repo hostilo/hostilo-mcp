@@ -12,11 +12,12 @@ https://hostilo.app/mcp
 - Authentication: OAuth 2.1 with PKCE (S256) and dynamic client registration. No API key.
 - Docs: https://hostilo.app/agents#mcp
 - Step-by-step guide: https://hostilo.app/blog/publish-website-from-claude-mcp-connector
-- Server version: 1.6.0
+- Server version: 1.7.0
+- Claude connector directory: https://claude.ai/directory/connectors/hostilo-app
 
 ## Connect
 
-**Claude (claude.ai, desktop):** Settings → Connectors → Add custom connector → paste `https://hostilo.app/mcp` → Connect, then sign in.
+**Claude (claude.ai, desktop, mobile):** Hostilo is listed in Claude's connector directory. Open [Hostilo in the directory](https://claude.ai/directory/connectors/hostilo-app), click Connect and sign in. You can also find it in Settings → Connectors → Browse connectors, or add it by hand: Add custom connector → paste `https://hostilo.app/mcp`.
 
 **Cursor and other agent tools:** this repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.json`, `mcp.json` with the server, the `publish-website` skill and a Cursor rule in `rules/hostilo.mdc`. In Cursor you can also add the server directly in Settings → MCP with the URL above.
 
@@ -64,6 +65,7 @@ claude mcp add --transport http hostilo https://hostilo.app/mcp
 | `get_site_stats` | Page views and daily unique visitors with totals and change vs the previous period. On PRO also countries, traffic sources, devices, browsers and top pages for up to 365 days | yes |
 | `list_versions` | Lists up to 10 previous versions of a site | yes |
 | `restore_version` | Restores a previous version (the current one is saved first, so it can be undone) | no |
+| `get_ai_traffic` | Shows which AI crawlers and assistants (verified bots) read the site, by day and by page | yes |
 
 ## Example prompts
 
