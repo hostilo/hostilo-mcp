@@ -1,6 +1,6 @@
 # Hostilo MCP server
 
-Publish and update websites from your AI chat. [Hostilo](https://hostilo.app/?utm_source=github&utm_medium=readme) is hosting for AI-generated websites: ask Claude, ChatGPT, Gemini, Cursor or any MCP client to create a site, publish a single page or a whole multi-file project, start from a ready-made template, check visitor stats or roll back a change. It goes live at `https://<name>.hostilo.app` in seconds.
+Publish and update websites from your AI chat. [Hostilo](https://hostilo.app/?utm_source=github&utm_medium=readme) is hosting for AI-generated websites: ask Claude, ChatGPT, Gemini, Cursor or any MCP client to create a site, publish a single page or a whole multi-file project, start from a ready-made template, check visitor stats or roll back a change. It goes live at `https://<name>.hostilo.page` in seconds.
 
 This is a **remote MCP server**. There is nothing to install or run: connect your client to the URL below and sign in to Hostilo.
 
@@ -17,6 +17,8 @@ https://hostilo.app/mcp
 ## Connect
 
 **Claude (claude.ai, desktop):** Settings → Connectors → Add custom connector → paste `https://hostilo.app/mcp` → Connect, then sign in.
+
+**Cursor and other agent tools:** this repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.json`, `mcp.json` with the server, the `publish-website` skill and a Cursor rule in `rules/hostilo.mdc`. In Cursor you can also add the server directly in Settings → MCP with the URL above.
 
 **ChatGPT, Perplexity and other apps:** look for custom connectors or MCP servers in the app's settings and add the same URL. Which plans can add custom connectors is up to each app.
 
@@ -54,7 +56,7 @@ claude mcp add --transport http hostilo https://hostilo.app/mcp
 |---|---|---|
 | `list_sites` | Lists your websites with live URLs, custom domains and last update time (paginated) | yes |
 | `get_site` | Returns the current HTML of a site (up to 1 MB) | yes |
-| `create_site` | Creates a new website at `https://<name>.hostilo.app` and publishes it in the same call: a single HTML page, a multi-file site (`files`) or a ready-made template with your details filled in | no |
+| `create_site` | Creates a new website at `https://<name>.hostilo.page` and publishes it in the same call: a single HTML page, a multi-file site (`files`) or a ready-made template with your details filled in | no |
 | `update_site` | Publishes new HTML for `index.html`; the previous version is kept in history | no |
 | `publish_files` | Publishes several files at once: `index.html` plus CSS, JS, images and fonts (base64 for binary files). Links in `index.html` are fixed automatically | no |
 | `import_zip` | Imports a whole project from a ZIP (base64 or a public URL), with a dry-run preview. `index.html` becomes the page, other files keep their folders | no |
@@ -89,7 +91,7 @@ claude mcp add --transport http hostilo https://hostilo.app/mcp
 
 ## Plans
 
-- **Free:** 5 sites on `name.hostilo.app` with HTTPS, a working contact form (50 messages a month) and 7-day visitor stats. No credit card.
+- **Free:** 5 sites on `name.hostilo.page` with HTTPS, a working contact form (50 messages a month) and 7-day visitor stats. No credit card.
 - **PRO ($29/year, net):** custom domains, 20 sites and 1 GB, no "Powered by Hostilo" badge, unlimited form messages, form webhooks and CSV export, password-protected pages, and stats for 30, 90 or 365 days with countries, sources and devices.
 
 ## Support

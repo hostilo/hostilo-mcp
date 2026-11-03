@@ -1,0 +1,13 @@
+---
+description: Publishing static websites to Hostilo with the hostilo MCP server
+alwaysApply: false
+---
+
+When the user asks to publish, deploy, host or share a static website (HTML, CSS, JS, images), use the `hostilo` MCP server:
+
+- New site: `create_site` (single page with `html`, several files with `files`, or a ready design with `template`).
+- Existing site: `publish_files` for files, `update_site` for the main HTML, `import_zip` for a ZIP (run `dry_run` first).
+- Before editing, read the live code with `get_site` and change only what was asked.
+- After publishing, always show the live URL `https://<name>.hostilo.page`.
+- Use relative paths in the project (`css/style.css`, `about.html`); Hostilo rewrites them on publish.
+- Hostilo serves static files only. For apps that need a server or a database, explain this and offer a static build.

@@ -1,6 +1,6 @@
 # Hostilo
 
-The `hostilo` MCP server publishes websites to Hostilo (https://hostilo.app). Every site lives at `https://<name>.hostilo.app` with HTTPS.
+The `hostilo` MCP server publishes websites to Hostilo (https://hostilo.app). Every site lives at `https://<name>.hostilo.page` with HTTPS.
 
 First use: if a Hostilo tool says authentication is required, tell the user to run `/mcp auth hostilo` and sign in to Hostilo in the browser.
 
