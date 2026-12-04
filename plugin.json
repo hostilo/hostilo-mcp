@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hostilo",
-  "version": "1.7.0",
-  "description": "Publish websites from your AI agent: single pages, multi-file sites, ZIP projects or 19 ready templates, live at https://<name>.hostilo.page in seconds. Edit live sites, restore versions and check visitor stats.",
+  "version": "1.10.0",
+  "description": "Publish websites from your AI agent: single pages, multi-file sites, ZIP projects or 19 ready templates, live at https://<name>.hostilo.page in seconds. Edit live sites, restore versions, check visitor stats and connect your own domain.",
   "author": {
     "name": "IMJ sp. z o.o.",
     "email": "hello@hostilo.app",
@@ -11,5 +11,5 @@
   "homepage": "https://hostilo.app/agents",
   "repository": "https://github.com/hostilo/hostilo-mcp",
   "license": "MIT",
-  "keywords": ["website", "hosting", "publish", "html", "static site", "deploy", "templates", "mcp"]
+  "keywords": ["website", "hosting", "publish", "html", "static site", "deploy", "templates", "custom domain", "mcp"]
 }

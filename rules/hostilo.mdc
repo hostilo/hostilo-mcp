@@ -7,7 +7,8 @@ When the user asks to publish, deploy, host or share a static website (HTML, CSS
 
 - New site: `create_site` (single page with `html`, several files with `files`, or a ready design with `template`).
 - Existing site: `publish_files` for files, `update_site` for the main HTML, `import_zip` for a ZIP (run `dry_run` first).
-- Before editing, read the live code with `get_site` and change only what was asked.
+- Before editing, read the live code with `get_site` (with `path` for a subpage or CSS file) and change only what was asked.
+- Own domain (PRO): `connect_domain`, then `check_domain` after the DNS records are added. Only when the user asks.
 - After publishing, always show the live URL `https://<name>.hostilo.page`.
 - Use relative paths in the project (`css/style.css`, `about.html`); Hostilo rewrites them on publish.
 - Hostilo serves static files only. For apps that need a server or a database, explain this and offer a static build.
