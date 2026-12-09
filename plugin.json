@@ -11,5 +11,32 @@
   "homepage": "https://hostilo.app/agents",
   "repository": "https://github.com/hostilo/hostilo-mcp",
   "license": "MIT",
-  "keywords": ["website", "hosting", "publish", "html", "static site", "deploy", "templates", "custom domain", "mcp"]
+  "keywords": [
+    "website",
+    "hosting",
+    "publish",
+    "html",
+    "static site",
+    "deploy",
+    "templates",
+    "custom domain",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "config_schema": {
+        "api_key": {
+          "type": "secret",
+          "env": "HOSTILO_API_KEY",
+          "label": "Hostilo API key",
+          "description": "Optional. An hk_ key from the Hostilo dashboard (API & tools, Generate Key). The publish-website skill uses it for the REST API when the MCP server is not signed in."
+        }
+      },
+      "servers": {
+        "hostilo": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
 }
