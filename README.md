@@ -23,6 +23,8 @@ https://hostilo.app/mcp
 
 **Cursor and other agent tools:** this repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.json`, `mcp.json` with the server, the `publish-website` skill and a Cursor rule in `rules/hostilo.mdc`. In Cursor you can also add the server directly in Settings → MCP with the URL above.
 
+**Agent skill (Claude Code, Codex, Cursor, Hermes and other agents):** `npx skills add hostilo/hostilo-mcp` installs the `publish-website` skill. It uses the MCP server when it is connected and the REST API (key `hk_...` from Dashboard → API & tools, in `HOSTILO_API_KEY`) when it is not. The same file is served at https://hostilo.app/skill.md.
+
 **ChatGPT:** Hostilo is an approved plugin in ChatGPT's directory. Open [Hostilo in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae9a6e4706c8191a023cb94ec0ef396), install it and sign in.
 
 **Perplexity and other apps:** look for custom connectors or MCP servers in the app's settings and add the same URL. Which plans can add custom connectors is up to each app.
