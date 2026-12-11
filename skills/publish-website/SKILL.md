@@ -10,7 +10,7 @@ Hostilo (https://hostilo.app) hosts static websites: HTML, CSS, JavaScript, imag
 There are two ways in. Use the first one that is available:
 
 1. **MCP connector** (Claude, ChatGPT, Perplexity, Cursor, Claude Code, Codex): if a `hostilo` MCP server is already connected, use its tools. To connect it, add the remote MCP server `https://hostilo.app/mcp`; the user signs in to Hostilo in the browser (OAuth) and a free account is created there if needed. No API key.
-2. **REST API** (scripts, terminal agents, n8n, Make): needs an API key. The user creates it in the Hostilo dashboard, tab **API & tools**, button **Generate Key**. It starts with `hk_`. Read it from the environment variable `HOSTILO_API_KEY`; never print it, never write it into a file of the site, and never ask the user to paste it into the chat if an environment variable can be used instead.
+2. **REST API** (scripts, terminal agents, n8n, Make): needs an API key. The user creates it in the Hostilo dashboard, tab **API & tools**, button **Generate Key** (the dashboard asks for the account password, or a sign-in within the last 15 minutes on accounts without one). It starts with `hk_`. A password reset cancels the key and disconnects AI apps, so if a key suddenly stops working, ask the user to generate a new one. Read it from the environment variable `HOSTILO_API_KEY`; never print it, never write it into a file of the site, and never ask the user to paste it into the chat if an environment variable can be used instead.
 
 ## MCP: choose the tool
 
@@ -26,7 +26,7 @@ There are two ways in. Use the first one that is available:
 
 ## REST: endpoints
 
-Base URL `https://hostilo.app/api/v1/<action>`. Header on every call: `Authorization: Bearer $HOSTILO_API_KEY`. JSON in, JSON out. Limit: 60 requests per minute per key. Full description in OpenAPI 3.1: https://hostilo.app/openapi.json
+Base URL `https://hostilo.app/api/v1/<action>`. Header on every call: `Authorization: Bearer $HOSTILO_API_KEY`. JSON in, JSON out. Limit: 60 requests per minute per key. Every REST call counts as account activity: like logging in or using the MCP connector, it keeps a Free account active for another 30 days and brings a paused Free account back right away. Full description in OpenAPI 3.1: https://hostilo.app/openapi.json
 
 - `POST create_site` `{"site_name":"my-page","html":"<!DOCTYPE html>..."}`: creates the site and returns `site_id` and `url`. `site_name`: 3 to 30 characters, a-z, 0-9 and hyphens. Instead of `html` you can send `files` or `template`.
 - `POST update_site` `{"site_id":123,"html":"...","expected_version":"..."}`: replaces and publishes the home page.
@@ -58,4 +58,4 @@ jq -n --rawfile html index.html '{site_name:"my-page", html:$html}' \
 
 ## Plans
 
-Free: 5 sites on `name.hostilo.page`, 50 MB, contact forms, 10 versions per page; new Free sites stay out of search engines for their first 14 days; sites pause if the owner does not log in or use the connector for 30 days. PRO ($39 a year or $6 a month, taxes included): 20 sites, 1 GB, up to 5 custom domains, no Hostilo badge, statistics up to 365 days. Details: https://hostilo.app/llms.txt
+Free: 5 sites on `name.hostilo.page`, 50 MB, contact forms, 10 versions per page; new Free sites stay out of search engines for their first 14 days; sites pause if the owner does not log in, use the connector or call the REST API for 30 days. PRO ($39 a year or $6 a month, taxes included): 20 sites, 1 GB, up to 5 custom domains, no Hostilo badge, statistics up to 365 days. Details: https://hostilo.app/llms.txt
